@@ -1,0 +1,21 @@
+{
+  "fp32": {
+    "accuracy": 0.9893,
+    "file_kb": 1661.6
+  },
+  "int8_static_per_channel": {
+    "accuracy": 0.989,
+    "file_kb": 431.0,
+    "agrees_with_fp32": 0.9994
+  },
+  "int8_static_per_tensor": {
+    "accuracy": 0.9891,
+    "file_kb": 427.9,
+    "agrees_with_fp32": 0.9991
+  },
+  "int8_dynamic": {
+    "accuracy": 0.9891,
+    "file_kb": 425.0,
+    "agrees_with_fp32": 0.9992
+  }
+}

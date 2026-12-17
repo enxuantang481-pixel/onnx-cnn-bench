@@ -1,0 +1,81 @@
+{
+  "batch": 64,
+  "fp32_all_t1": {
+    "kernel_time_per_run_us": 9916.0,
+    "share_by_op_type": {
+      "Conv": 82.8,
+      "FusedGemm": 9.7,
+      "MaxPool": 6.1,
+      "ReorderOutput": 0.9,
+      "Gemm": 0.3,
+      "Reshape": 0.2
+    },
+    "top_nodes_share": {
+      "relu_1_nchwc": 76.2,
+      "fused node_linear": 9.7,
+      "relu_nchwc": 6.6,
+      "max_pool2d_nchwc": 3.8,
+      "max_pool2d_1_nchwc": 2.3,
+      "ReorderOutput": 0.9
+    }
+  },
+  "int8_static_qdq_t1": {
+    "kernel_time_per_run_us": 7655.3,
+    "share_by_op_type": {
+      "QLinearConv": 89.8,
+      "NhwcMaxPool": 4.3,
+      "QGemm": 4.3,
+      "Transpose": 0.7,
+      "QuantizeLinear": 0.6,
+      "DequantizeLinear": 0.2,
+      "Reshape": 0.2
+    },
+    "top_nodes_share": {
+      "node_Conv_19_token_1": 56.8,
+      "node_Conv_20_token_5": 33.1,
+      "node_linear": 3.9,
+      "node_max_pool2d_token_7": 3.1,
+      "node_max_pool2d_1_token_9": 1.2,
+      "input_QuantizeLinear": 0.6
+    }
+  },
+  "fp32_all_t4": {
+    "kernel_time_per_run_us": 2871.4,
+    "share_by_op_type": {
+      "Conv": 76.5,
+      "FusedGemm": 11.8,
+      "MaxPool": 7.3,
+      "ReorderOutput": 2.2,
+      "Gemm": 1.3,
+      "Reshape": 0.8
+    },
+    "top_nodes_share": {
+      "relu_1_nchwc": 68.8,
+      "fused node_linear": 11.8,
+      "relu_nchwc": 7.7,
+      "max_pool2d_nchwc": 4.3,
+      "max_pool2d_1_nchwc": 3.1,
+      "ReorderOutput": 2.2
+    }
+  },
+  "int8_static_qdq_t4": {
+    "kernel_time_per_run_us": 4160.5,
+    "share_by_op_type": {
+      "QLinearConv": 61.8,
+      "Transpose": 22.5,
+      "NhwcMaxPool": 8.7,
+      "QGemm": 4.7,
+      "QuantizeLinear": 1.2,
+      "DequantizeLinear": 0.6,
+      "Reshape": 0.6
+    },
+    "top_nodes_share": {
+      "node_Conv_19_token_1": 41.4,
+      "Transpose_token_10": 21.9,
+      "node_Conv_20_token_5": 20.4,
+      "node_max_pool2d_token_7": 6.2,
+      "node_linear": 3.8,
+      "node_max_pool2d_1_token_9": 2.5
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "opset": 18,
+  "nodes": 10,
+  "op_types": [
+    "Conv",
+    "Gemm",
+    "MaxPool",
+    "Relu",
+    "Reshape"
+  ],
+  "file_kb": 1661.6,
+  "images": 10000,
+  "max_abs_diff": 7.62939453125e-06,
+  "mean_abs_diff": 7.10382323632075e-07,
+  "argmax_agreement": 1.0,
+  "acc_pytorch": 0.9893,
+  "acc_ort": 0.9893
+}

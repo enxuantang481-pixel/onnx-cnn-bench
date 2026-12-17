@@ -1,0 +1,7 @@
+{
+  "epochs": 3,
+  "seed": 0,
+  "test_accuracy": 0.9893,
+  "params": 421834,
+  "train_seconds": 144.2
+}

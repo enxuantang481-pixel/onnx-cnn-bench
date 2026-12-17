@@ -1,0 +1,7 @@
+torch==2.10.0
+torchvision==0.25.0
+onnx==1.23.2
+onnxruntime==1.32.0
+onnxscript
+numpy
+pytest

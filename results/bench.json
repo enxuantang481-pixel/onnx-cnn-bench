@@ -1,0 +1,427 @@
+{
+  "env": {
+    "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "python": "3.13.5",
+    "torch": "2.10.0+cpu",
+    "onnxruntime": "1.32.0",
+    "onnx": "1.23.2",
+    "trials": 3,
+    "runs": {
+      "1": 300,
+      "64": 60
+    },
+    "warmup": {
+      "1": 50,
+      "64": 10
+    }
+  },
+  "graph_after_optimisation": {
+    "disabled": {
+      "nodes": 10,
+      "op_types": {
+        "Conv": 2,
+        "Gemm": 2,
+        "MaxPool": 2,
+        "Relu": 3,
+        "Reshape": 1
+      }
+    },
+    "basic": {
+      "nodes": 10,
+      "op_types": {
+        "Conv": 2,
+        "Gemm": 2,
+        "MaxPool": 2,
+        "Relu": 3,
+        "Reshape": 1
+      }
+    },
+    "extended": {
+      "nodes": 7,
+      "op_types": {
+        "FusedConv": 2,
+        "FusedGemm": 1,
+        "Gemm": 1,
+        "MaxPool": 2,
+        "Reshape": 1
+      }
+    },
+    "all": {
+      "nodes": 8,
+      "op_types": {
+        "Conv": 2,
+        "FusedGemm": 1,
+        "Gemm": 1,
+        "MaxPool": 2,
+        "ReorderOutput": 1,
+        "Reshape": 1
+      }
+    }
+  },
+  "latency": [
+    {
+      "config": "pytorch_eager",
+      "batch": 1,
+      "threads": 1,
+      "median_ms": 1.1633,
+      "p90_ms": 1.529,
+      "trial_medians_ms": [
+        1.1633,
+        1.2214,
+        1.1471
+      ],
+      "images_per_s": 859.7
+    },
+    {
+      "config": "ort_fp32_disabled",
+      "batch": 1,
+      "threads": 1,
+      "median_ms": 0.3131,
+      "p90_ms": 0.4181,
+      "trial_medians_ms": [
+        0.3003,
+        0.3131,
+        0.3149
+      ],
+      "images_per_s": 3193.9
+    },
+    {
+      "config": "ort_fp32_basic",
+      "batch": 1,
+      "threads": 1,
+      "median_ms": 0.334,
+      "p90_ms": 0.4436,
+      "trial_medians_ms": [
+        0.334,
+        0.3042,
+        0.343
+      ],
+      "images_per_s": 2994.0
+    },
+    {
+      "config": "ort_fp32_extended",
+      "batch": 1,
+      "threads": 1,
+      "median_ms": 0.3236,
+      "p90_ms": 0.6846,
+      "trial_medians_ms": [
+        0.4385,
+        0.3143,
+        0.3236
+      ],
+      "images_per_s": 3090.2
+    },
+    {
+      "config": "ort_fp32_all",
+      "batch": 1,
+      "threads": 1,
+      "median_ms": 0.2005,
+      "p90_ms": 0.2675,
+      "trial_medians_ms": [
+        0.2114,
+        0.1942,
+        0.2005
+      ],
+      "images_per_s": 4987.5
+    },
+    {
+      "config": "ort_int8_static_qdq",
+      "batch": 1,
+      "threads": 1,
+      "median_ms": 0.1516,
+      "p90_ms": 0.2065,
+      "trial_medians_ms": [
+        0.1532,
+        0.1516,
+        0.1472
+      ],
+      "images_per_s": 6596.3
+    },
+    {
+      "config": "ort_int8_dynamic",
+      "batch": 1,
+      "threads": 1,
+      "median_ms": 0.3144,
+      "p90_ms": 0.4421,
+      "trial_medians_ms": [
+        0.3237,
+        0.3144,
+        0.3109
+      ],
+      "images_per_s": 3181.2
+    },
+    {
+      "config": "pytorch_eager",
+      "batch": 64,
+      "threads": 1,
+      "median_ms": 53.7518,
+      "p90_ms": 58.6406,
+      "trial_medians_ms": [
+        53.7518,
+        54.8219,
+        53.1927
+      ],
+      "images_per_s": 1190.7
+    },
+    {
+      "config": "ort_fp32_disabled",
+      "batch": 64,
+      "threads": 1,
+      "median_ms": 16.2245,
+      "p90_ms": 17.997,
+      "trial_medians_ms": [
+        15.5505,
+        16.2245,
+        16.2389
+      ],
+      "images_per_s": 3944.7
+    },
+    {
+      "config": "ort_fp32_basic",
+      "batch": 64,
+      "threads": 1,
+      "median_ms": 16.2922,
+      "p90_ms": 17.7662,
+      "trial_medians_ms": [
+        16.3168,
+        16.2922,
+        15.9454
+      ],
+      "images_per_s": 3928.3
+    },
+    {
+      "config": "ort_fp32_extended",
+      "batch": 64,
+      "threads": 1,
+      "median_ms": 14.8731,
+      "p90_ms": 16.7245,
+      "trial_medians_ms": [
+        14.8011,
+        14.8731,
+        15.0738
+      ],
+      "images_per_s": 4303.1
+    },
+    {
+      "config": "ort_fp32_all",
+      "batch": 64,
+      "threads": 1,
+      "median_ms": 9.6539,
+      "p90_ms": 11.0288,
+      "trial_medians_ms": [
+        9.6814,
+        9.6539,
+        9.5433
+      ],
+      "images_per_s": 6629.4
+    },
+    {
+      "config": "ort_int8_static_qdq",
+      "batch": 64,
+      "threads": 1,
+      "median_ms": 7.3196,
+      "p90_ms": 8.5442,
+      "trial_medians_ms": [
+        7.275,
+        7.5094,
+        7.3196
+      ],
+      "images_per_s": 8743.7
+    },
+    {
+      "config": "ort_int8_dynamic",
+      "batch": 64,
+      "threads": 1,
+      "median_ms": 19.1845,
+      "p90_ms": 21.4958,
+      "trial_medians_ms": [
+        19.6248,
+        19.1845,
+        19.1467
+      ],
+      "images_per_s": 3336.0
+    },
+    {
+      "config": "pytorch_eager",
+      "batch": 1,
+      "threads": 4,
+      "median_ms": 0.6027,
+      "p90_ms": 0.8679,
+      "trial_medians_ms": [
+        0.7694,
+        0.6027,
+        0.596
+      ],
+      "images_per_s": 1659.2
+    },
+    {
+      "config": "ort_fp32_disabled",
+      "batch": 1,
+      "threads": 4,
+      "median_ms": 0.1623,
+      "p90_ms": 0.2103,
+      "trial_medians_ms": [
+        0.1667,
+        0.1623,
+        0.1611
+      ],
+      "images_per_s": 6163.3
+    },
+    {
+      "config": "ort_fp32_basic",
+      "batch": 1,
+      "threads": 4,
+      "median_ms": 0.1665,
+      "p90_ms": 0.2236,
+      "trial_medians_ms": [
+        0.1665,
+        0.164,
+        0.1742
+      ],
+      "images_per_s": 6006.0
+    },
+    {
+      "config": "ort_fp32_extended",
+      "batch": 1,
+      "threads": 4,
+      "median_ms": 0.1379,
+      "p90_ms": 0.1713,
+      "trial_medians_ms": [
+        0.1429,
+        0.137,
+        0.1379
+      ],
+      "images_per_s": 7251.6
+    },
+    {
+      "config": "ort_fp32_all",
+      "batch": 1,
+      "threads": 4,
+      "median_ms": 0.1011,
+      "p90_ms": 0.1164,
+      "trial_medians_ms": [
+        0.1003,
+        0.1011,
+        0.1012
+      ],
+      "images_per_s": 9891.2
+    },
+    {
+      "config": "ort_int8_static_qdq",
+      "batch": 1,
+      "threads": 4,
+      "median_ms": 0.1059,
+      "p90_ms": 0.1308,
+      "trial_medians_ms": [
+        0.1058,
+        0.1059,
+        0.106
+      ],
+      "images_per_s": 9438.4
+    },
+    {
+      "config": "ort_int8_dynamic",
+      "batch": 1,
+      "threads": 4,
+      "median_ms": 0.2844,
+      "p90_ms": 0.3584,
+      "trial_medians_ms": [
+        0.2834,
+        0.2888,
+        0.2844
+      ],
+      "images_per_s": 3516.2
+    },
+    {
+      "config": "pytorch_eager",
+      "batch": 64,
+      "threads": 4,
+      "median_ms": 13.1334,
+      "p90_ms": 15.0514,
+      "trial_medians_ms": [
+        12.9863,
+        13.1334,
+        13.2355
+      ],
+      "images_per_s": 4873.1
+    },
+    {
+      "config": "ort_fp32_disabled",
+      "batch": 64,
+      "threads": 4,
+      "median_ms": 4.1645,
+      "p90_ms": 5.0749,
+      "trial_medians_ms": [
+        4.102,
+        4.1645,
+        4.2439
+      ],
+      "images_per_s": 15368.0
+    },
+    {
+      "config": "ort_fp32_basic",
+      "batch": 64,
+      "threads": 4,
+      "median_ms": 4.1292,
+      "p90_ms": 4.8603,
+      "trial_medians_ms": [
+        4.0198,
+        4.1292,
+        4.5457
+      ],
+      "images_per_s": 15499.4
+    },
+    {
+      "config": "ort_fp32_extended",
+      "batch": 64,
+      "threads": 4,
+      "median_ms": 3.7896,
+      "p90_ms": 4.4655,
+      "trial_medians_ms": [
+        3.6853,
+        3.8373,
+        3.7896
+      ],
+      "images_per_s": 16888.5
+    },
+    {
+      "config": "ort_fp32_all",
+      "batch": 64,
+      "threads": 4,
+      "median_ms": 2.5047,
+      "p90_ms": 3.0246,
+      "trial_medians_ms": [
+        2.5047,
+        2.5418,
+        2.5
+      ],
+      "images_per_s": 25552.5
+    },
+    {
+      "config": "ort_int8_static_qdq",
+      "batch": 64,
+      "threads": 4,
+      "median_ms": 3.3307,
+      "p90_ms": 4.025,
+      "trial_medians_ms": [
+        3.3679,
+        3.2806,
+        3.3307
+      ],
+      "images_per_s": 19215.5
+    },
+    {
+      "config": "ort_int8_dynamic",
+      "batch": 64,
+      "threads": 4,
+      "median_ms": 10.4871,
+      "p90_ms": 11.9969,
+      "trial_medians_ms": [
+        10.4871,
+        10.7521,
+        10.3711
+      ],
+      "images_per_s": 6102.7
+    }
+  ]
+}
