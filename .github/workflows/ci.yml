@@ -1,0 +1,45 @@
+# Rebuilds the whole chain on every push: train -> export -> quantise -> regression tests.
+# Models are not stored in the repository, so CI has to produce them before it can test them.
+name: CI
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies (CPU-only PyTorch)
+        run: |
+          python -m pip install --upgrade pip
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.10.0 torchvision==0.25.0
+          pip install -r requirements.txt
+
+      - name: Cache the MNIST download
+        uses: actions/cache@v6
+        with:
+          path: data
+          key: mnist-v1
+
+      # One epoch is enough here: the tests compare ONNX Runtime with PyTorch on the
+      # same weights, they do not depend on the final accuracy.
+      - name: Train
+        run: python src/train.py --epochs 1
+
+      - name: Export to ONNX (checker and parity on the full test set)
+        run: python src/export.py
+
+      - name: Quantise to INT8
+        run: python src/quantize.py
+
+      - name: Regression tests
+        run: python -m pytest -q

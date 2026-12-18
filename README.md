@@ -1,5 +1,7 @@
 # onnx-cnn-bench
 
+[![CI](https://github.com/enxuantang481-pixel/onnx-cnn-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/enxuantang481-pixel/onnx-cnn-bench/actions/workflows/ci.yml)
+
 A small, reproducible study of what happens to a CNN between PyTorch and ONNX Runtime on a CPU:
 export and numerical parity, what each graph-optimisation level changes, INT8 post-training
 quantisation, and where the time goes according to the profiler trace.
@@ -34,6 +36,8 @@ python -m venv .venv; .venv\Scripts\pip install -r requirements.txt
 ```
 
 Every script writes its numbers to `results/*.json`; the tables below are copied from there.
+
+GitHub Actions reruns the chain on every push (`.github/workflows/ci.yml`): train for one epoch, export, quantise, then the pytest regression checks on Ubuntu. It does not run the latency benchmark, because a shared runner gives no stable timing.
 
 ## 1. Export and parity
 

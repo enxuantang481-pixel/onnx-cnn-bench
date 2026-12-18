@@ -1,4 +1,5 @@
 """Train the small CNN on MNIST (CPU, a few epochs) and save the weights."""
+import argparse
 import json
 import time
 
@@ -43,4 +44,8 @@ def main(epochs=3, seed=0):
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--epochs", type=int, default=3, help="3 for the reported results; CI uses 1")
+    ap.add_argument("--seed", type=int, default=0)
+    args = ap.parse_args()
+    main(args.epochs, args.seed)
